@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Module Toolkit</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header class="hero">
+            <p class="tag">PYTHON + FLASK PROJECT</p>
+            <h1>Python Module Toolkit</h1>
+            <p>Explore reusable functions created in our own Python module: <strong>utils.py</strong>.</p>
+        </header>
+
+        <section class="panel">
+            <h2>Try a function</h2>
+            <form method="POST">
+                <label for="function">Choose function</label>
+                <select name="function" id="function" required>
+                    <option value="">-- Select a function --</option>
+                    <option value="add" {% if function_name == 'add' %}selected{% endif %}>Addition</option>
+                    <option value="subtract" {% if function_name == 'subtract' %}selected{% endif %}>Subtraction</option>
+                    <option value="multiply" {% if function_name == 'multiply' %}selected{% endif %}>Multiplication</option>
+                    <option value="divide" {% if function_name == 'divide' %}selected{% endif %}>Division</option>
+                    <option value="factorial" {% if function_name == 'factorial' %}selected{% endif %}>Factorial</option>
+                    <option value="reverse" {% if function_name == 'reverse' %}selected{% endif %}>Reverse Text</option>
+                    <option value="vowels" {% if function_name == 'vowels' %}selected{% endif %}>Count Vowels</option>
+                    <option value="palindrome" {% if function_name == 'palindrome' %}selected{% endif %}>Palindrome Check</option>
+                </select>
+
+                <label for="value1">First number or text</label>
+                <input id="value1" name="value1" value="{{ value1 }}" placeholder="Enter a number or text" required>
+
+                <label for="value2">Second number (only for arithmetic)</label>
+                <input id="value2" name="value2" value="{{ value2 }}" placeholder="Enter second number">
+
+                <button type="submit">Run Function</button>
+            </form>
+
+            {% if result is not none %}
+                <div class="result"><strong>Result:</strong> {{ result }}</div>
+            {% endif %}
+            {% if error %}
+                <div class="error"><strong>Error:</strong> {{ error }}</div>
+            {% endif %}
+        </section>
+
+        <section class="functions">
+            <h2>Reusable functions in utils.py</h2>
+            <div class="grid">
+                <article><h3>add(a, b)</h3><p>Adds two values.</p></article>
+                <article><h3>subtract(a, b)</h3><p>Subtracts the second value.</p></article>
+                <article><h3>multiply(a, b)</h3><p>Multiplies two values.</p></article>
+                <article><h3>divide(a, b)</h3><p>Divides and checks for zero.</p></article>
+                <article><h3>factorial(n)</h3><p>Calculates a number's factorial.</p></article>
+                <article><h3>reverse_text(text)</h3><p>Reverses a text string.</p></article>
+                <article><h3>count_vowels(text)</h3><p>Counts vowels in text.</p></article>
+                <article><h3>is_palindrome(text)</h3><p>Checks whether text is a palindrome.</p></article>
+            </div>
+        </section>
+        <footer>Built with Python, a custom module, Flask and CSS.</footer>
+    </main>
+</body>
+</html>
